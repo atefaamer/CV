@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atef Aamer - CV</title>
+  <style>
+    /* ==========================================================================
+       Base Variables & Reset
+       ========================================================================== */
+    :root {
+      --bg-screen: #f4f5f7;
+      --bg-page: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #3d444d;
+      --accent-navy: #1b365d;
+      --border-light: #d6dce3;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: var(--bg-screen);
+      color: var(--text-primary);
+      font-family: Calibri, Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       A4 Page Container
+       ========================================================================== */
+    .cv-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 14mm 16mm;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+    }
+
+    /* ==========================================================================
+       Header / Personal Information
+       ========================================================================== */
+    .cv-header {
+      border-bottom: 1.5px solid var(--accent-navy);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      margin: 0 0 4px;
+      font-size: 20.5pt;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent-navy);
+      letter-spacing: 0.01em;
+    }
+
+    .cv-contact {
+      margin: 0;
+      font-style: normal;
+      font-size: 9.5pt;
+      color: var(--text-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+    }
+
+    .cv-contact a {
+      color: var(--accent-navy);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .cv-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .separator {
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       Sections & Headings
+       ========================================================================== */
+    .cv-section {
+      margin-bottom: 14px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 7px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--accent-navy);
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-navy);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       Entries (Education, Projects, Upcoming Project)
+       ========================================================================== */
+    .entry {
+      margin-bottom: 9px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .entry-meta {
+      font-size: 9.25pt;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .entry-subtitle {
+      margin-top: 1px;
+      font-size: 9.75pt;
+      color: var(--text-primary);
+    }
+
+    .entry-description {
+      margin-top: 2px;
+      font-size: 9.75pt;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Technical Skills
+       ========================================================================== */
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      margin-bottom: 4px;
+      font-size: 9.75pt;
+    }
+
+    .skills-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Certifications
+       ========================================================================== */
+    .cert-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .cert-list li {
+      margin-bottom: 3px;
+      font-size: 9.75pt;
+    }
+
+    .cert-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments (Mobile / Narrow Viewports)
+       ========================================================================== */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px 10px 24px;
+        background-color: var(--bg-page);
+      }
+
+      .cv-page {
+        min-height: auto;
+        padding: 16px 14px;
+        border: none;
+      }
+
+      .cv-name {
+        font-size: 18pt;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+      }
+
+      .entry-meta {
+        white-space: normal;
+      }
+
+      .separator {
+        display: none;
+      }
+
+      .cv-contact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+    }
+
+    /* ==========================================================================
+       Print Styles (A4 Single Page)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm;
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cv-page {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background-color: #ffffff !important;
+      }
+
+      .cv-contact a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+
+      .section-title,
+      .entry-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .entry {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cv-page">
+    <!-- Personal Information -->
+    <header class="cv-header">
+      <h1 class="cv-name">Atef Aamer</h1>
+      <address class="cv-contact">
+        <span>Egypt</span>
+        <span class="separator" aria-hidden="true">|</span>
+        <a href="mailto:atefaamer@icloud.com">atefaamer@icloud.com</a>
+        <span class="separator" aria-hidden="true">|</span>
+        <a href="https://www.linkedin.com/in/atef-aamer-143925378" target="_blank" rel="noopener noreferrer">linkedin.com/in/atef-aamer-143925378</a>
+      </address>
+    </header>
+
+    <!-- Professional Profile -->
+    <section class="cv-section" aria-labelledby="heading-profile">
+      <h2 class="section-title" id="heading-profile">Professional Profile</h2>
+      <p>
+        Final-year Cybersecurity student focusing on network security, ethical hacking, and web application security.
+        Building practical foundations through university coursework and technical labs across defensive monitoring,
+        system administration, and security testing.
+      </p>
+    </section>
+
+    <!-- Education -->
+    <section class="cv-section" aria-labelledby="heading-education">
+      <h2 class="section-title" id="heading-education">Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Egyptian Russian University (ERU)</h3>
+          <span class="entry-meta">2022 – 2027 (Expected Graduation)</span>
+        </div>
+        <p class="entry-subtitle">Bachelor’s Degree in Artificial Intelligence — Cybersecurity Department</p>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="cv-section" aria-labelledby="heading-skills">
+      <h2 class="section-title" id="heading-skills">Technical Skills</h2>
+      <ul class="skills-list">
+        <li>
+          <span class="skill-category">Programming &amp; Scripting:</span>
+          Python, C++, Bash / Linux Shell
+        </li>
+        <li>
+          <span class="skill-category">Networking:</span>
+          TCP/IP &amp; Subnetting, VLANs &amp; Routing, Cisco Packet Tracer, CCNA Networking Fundamentals
+        </li>
+        <li>
+          <span class="skill-category">Cybersecurity Tools:</span>
+          Nmap, Wireshark, Burp Suite, Metasploit, Splunk Enterprise
+        </li>
+        <li>
+          <span class="skill-category">Operating Systems &amp; Security:</span>
+          Kali Linux, Linux Administration, Windows, macOS, Network Reconnaissance, Penetration Testing Fundamentals,
+          Web Application Security, SIEM &amp; Log Analysis, Cryptography
+        </li>
+      </ul>
+    </section>
+
+    <!-- Academic Projects & Technical Labs -->
+    <section class="cv-section" aria-labelledby="heading-projects">
+      <h2 class="section-title" id="heading-projects">Academic Projects &amp; Technical Labs</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Network Design &amp; Configuration</h3>
+          <span class="entry-meta">Academic Coursework</span>
+        </div>
+        <p class="entry-description">
+          Designed and configured local network topologies in lab exercises, applying IP addressing, subnetting,
+          VLAN segmentation, and basic routing principles.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">SIEM &amp; Log Analysis</h3>
+          <span class="entry-meta">Practical Lab</span>
+        </div>
+        <p class="entry-description">
+          Collected and reviewed system and network event logs in lab scenarios to practice identifying irregular
+          activity, failed access attempts, and security-relevant events.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Network Reconnaissance</h3>
+          <span class="entry-meta">Practical Lab</span>
+        </div>
+        <p class="entry-description">
+          Conducted host discovery, port scanning, service enumeration, and traffic inspection within isolated lab
+          environments to map exposed network services.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Linux &amp; Kali Linux Labs</h3>
+          <span class="entry-meta">Practical Labs</span>
+        </div>
+        <p class="entry-description">
+          Completed hands-on system administration and security lab exercises in Linux and Kali Linux, covering
+          file permissions, service management, command-line operations, and foundational testing workflows.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Python Security Scripts</h3>
+          <span class="entry-meta">Academic / Lab Work</span>
+        </div>
+        <p class="entry-description">
+          Wrote Python scripts to automate routine lab tasks, text and log parsing, and basic network checks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="cv-section" aria-labelledby="heading-certifications">
+      <h2 class="section-title" id="heading-certifications">Certifications</h2>
+      <ul class="cert-list">
+        <li>CCNA – Cisco Networking</li>
+        <li>Cybersecurity Basics (IBM / edX)</li>
+      </ul>
+    </section>
+
+    <!-- Upcoming Academic Project -->
+    <section class="cv-section" aria-labelledby="heading-upcoming">
+      <h2 class="section-title" id="heading-upcoming">Upcoming Academic Project</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <h3 class="entry-title">Web Application Penetration Testing Automation Framework</h3>
+          <span class="entry-meta">Planned (Not Completed)</span>
+        </div>
+        <p class="entry-subtitle">Egyptian Russian University — Project 36</p>
+        <p class="entry-description">Status: Planning / Research Phase</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
